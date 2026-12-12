@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chocolate: #684627;
+  --color-roasted-peach: #DAA38F;
+  --color-whole-wheat: #DFC49B;
+  --color-milky-coffee: #9B7D61;
+  --color-cream: #FED8A6;
+}
+
+body {
+  background-color: #FFF9F2;
+  color: #684627;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
