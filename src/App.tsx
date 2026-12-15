@@ -6,20 +6,12 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ClientesPage } from './pages/ClientesPage';
-import { AppShell } from './components/layout/AppShell';
-
-function ModulePlaceholder({ title }: { title: string }) {
-  return (
-    <AppShell>
-      <div className="bg-white rounded-2xl border border-[#DFC49B]/60 p-8 text-center">
-        <h2 className="text-xl font-bold text-[#684627]">{title}</h2>
-        <p className="text-sm text-[#9B7D61] mt-2">
-          Este módulo será implementado nas próximas etapas.
-        </p>
-      </div>
-    </AppShell>
-  );
-}
+import { ProcedimentosPage } from './pages/ProcedimentosPage';
+import { AgendaPage } from './pages/AgendaPage';
+import { FinanceiroPage } from './pages/FinanceiroPage';
+import { DespesasPage } from './pages/DespesasPage';
+import { RelatoriosPage } from './pages/RelatoriosPage';
+import { ConfiguracoesPage } from './pages/ConfiguracoesPage';
 
 function LoadingScreen() {
   return (
@@ -76,7 +68,7 @@ export function App() {
             path="/agenda"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Agenda" />
+                <AgendaPage />
               </ProtectedRoute>
             }
           />
@@ -92,7 +84,7 @@ export function App() {
             path="/procedimentos"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Procedimentos" />
+                <ProcedimentosPage />
               </ProtectedRoute>
             }
           />
@@ -100,7 +92,7 @@ export function App() {
             path="/financeiro"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Financeiro" />
+                <FinanceiroPage />
               </ProtectedRoute>
             }
           />
@@ -108,7 +100,7 @@ export function App() {
             path="/despesas"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Despesas" />
+                <DespesasPage />
               </ProtectedRoute>
             }
           />
@@ -116,7 +108,7 @@ export function App() {
             path="/relatorios"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Relatórios" />
+                <RelatoriosPage />
               </ProtectedRoute>
             }
           />
@@ -124,7 +116,7 @@ export function App() {
             path="/configuracoes"
             element={
               <ProtectedRoute>
-                <ModulePlaceholder title="Configurações" />
+                <ConfiguracoesPage />
               </ProtectedRoute>
             }
           />

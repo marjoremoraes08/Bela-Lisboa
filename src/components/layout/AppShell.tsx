@@ -6,7 +6,6 @@ import {
   Users,
   Scissors,
   Wallet,
-  Receipt,
   BarChart3,
   Settings,
   LogOut,
@@ -22,7 +21,6 @@ const navItems = [
   { to: '/clientes', label: 'Clientes', icon: Users },
   { to: '/procedimentos', label: 'Procedimentos', icon: Scissors },
   { to: '/financeiro', label: 'Financeiro', icon: Wallet },
-  { to: '/despesas', label: 'Despesas', icon: Receipt },
   { to: '/relatorios', label: 'Relatórios', icon: BarChart3 },
   { to: '/configuracoes', label: 'Configurações', icon: Settings },
 ];
