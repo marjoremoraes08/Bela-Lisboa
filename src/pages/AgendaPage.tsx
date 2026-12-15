@@ -10,6 +10,7 @@ import {
   XCircle,
   Clock,
   Trash2,
+  MessageCircle,
 } from 'lucide-react';
 import { AppShell } from '../components/layout/AppShell';
 import { neon } from '../lib/neon';
@@ -44,7 +45,11 @@ interface Agendamento {
   valor_previsto: number;
   valor_cobrado: number | null;
   observacoes: string | null;
-  clientes: { nome: string } | null;
+  clientes: {
+    nome: string;
+    whatsapp?: string | null;
+    telefone?: string | null;
+  } | null;
   procedimentos: { nome: string; duracao_minutos: number } | null;
 }
 
@@ -126,7 +131,7 @@ export function AgendaPage() {
         neon
           .from('agendamentos')
           .select(
-            '*, clientes(nome), procedimentos(nome, duracao_minutos)'
+            '*, clientes(nome, whatsapp, telefone), procedimentos(nome, duracao_minutos)'
           )
           .order('data_hora_inicio', { ascending: true }),
         neon
@@ -624,6 +629,34 @@ export function AgendaPage() {
                       <XCircle className="w-3.5 h-3.5" />
                       Cancelar
                     </button>
+                    {(() => {
+                      const rawPhone =
+                        ag.clientes?.whatsapp || ag.clientes?.telefone || '';
+                      const digits = rawPhone.replace(/\D/g, '');
+                      if (!digits) return null;
+                      const phoneWithCountry = digits.startsWith('55')
+                        ? digits
+                        : `55${digits}`;
+                      const dataStr = formatDateBR(ag.data_hora_inicio);
+                      const horaStr = formatTime(ag.data_hora_inicio);
+                      const procStr = ag.procedimentos?.nome
+                        ? ` (${ag.procedimentos.nome})`
+                        : '';
+                      const msg = `Oi! \u{1F49C} Passando rapidinho pra lembrar do seu horário no Bela Lisboa no dia ${dataStr} às ${horaStr}${procStr}. Te espero!`;
+                      const url = `https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(msg)}`;
+                      return (
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Enviar lembrete no WhatsApp"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-50 text-emerald-700 text-xs font-medium hover:bg-emerald-100 transition-colors"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          WhatsApp
+                        </a>
+                      );
+                    })()}
                   </>
                 )}
                 <button
